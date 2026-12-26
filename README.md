@@ -45,9 +45,9 @@ Gedruckt auf einem Prusa MK4 mit 0,4-mm-Düse in PLA.
 - **Warping:** Die große, flache Platte löst sich leicht vom Druckbett, dann werden Schrift und Oberfläche unsauber. Dagegen helfen die Haftscheiben an den Ecken und der Rand. Das Druckblech vorher entfetten und das Gehäuse des Druckers bei PLA offen lassen.
 - **Nach dem Druck:** Haftscheiben und Rand abschneiden. Die Unterkante muss glatt sein, damit das Schild in den Schlitz passt.
 
-- **Aufstellen:** Die lange, flache Rampe des Standfußes gehört nach hinten, dann lehnt das Schild leicht zurück. Andersherum neigt es sich nach vorn, wie auf dem Foto.
+- **Aufstellen:** Die lange, flache Rampe des Standfußes gehört nach hinten, dann lehnt das Schild leicht zurück. Es passt auch andersherum in den Schlitz, neigt sich dann aber nach vorn.
 
-Standfuß und Schild sind gedruckt und passen zusammen. Die Wandmontage habe ich noch nicht ausprobiert.
+Standfuß und Schild sind gedruckt und passen zusammen. Auch an der Wand hing es schon.
 
 ## Eigenes Rufzeichen
 
