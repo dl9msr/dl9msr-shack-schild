@@ -3,6 +3,10 @@
 3D-druckbares Schild mit meinem Amateurfunkrufzeichen **DL9MSR**, Locator **JO43IE** und DOK **I14**. Darunter steht das Rufzeichen in Morsezeichen.
 Es steht in einem Standfuß oder hängt über zwei Schlüssellöcher an der Wand.
 
+![Das gedruckte Schild im Standfuß](foto.jpg)
+
+**Du willst ein Schild mit deinem Rufzeichen?** Dann geht es hier weiter: [Eigenes Rufzeichen](#eigenes-rufzeichen).
+
 ![Vorschau des Schilds von vier Seiten](DL9MSR_Vorschau.png)
 
 Mehr zu meinem 3D-Druck: <https://www.dl9msr.de/3d-druck/>
@@ -11,11 +15,12 @@ Mehr zu meinem 3D-Druck: <https://www.dl9msr.de/3d-druck/>
 
 | Datei | Inhalt |
 |---|---|
+| `rufzeichen_schild.scad` | **Anpassbare Vorlage für jedes Rufzeichen** (OpenSCAD) |
 | `DL9MSR_Schild.stl` | Schild mit erhabener Schrift, in einem Stück |
 | `DL9MSR_Standfuss.stl` | Standfuß |
 | `DL9MSR_Standfuss.3mf` | Standfuß als PrusaSlicer-Projekt (Prusa MK4, PLA) |
-| `DL9MSR_Vorschau.png` | Ansichten |
-| `quelle/` | Konstruktion im Textformat Partdown (Claude, 3D Builds) mit allen Maßen |
+| `foto.jpg`, `DL9MSR_Vorschau.png`, `vorschau_beispiel.png` | Foto und Ansichten |
+| `quelle/` | Ursprüngliche Konstruktion meines Schilds im Textformat Partdown (Claude, 3D Builds), zum Anpassen nicht nötig |
 
 ## Maße
 
@@ -40,11 +45,74 @@ Gedruckt auf einem Prusa MK4 mit 0,4-mm-Düse in PLA.
 - **Warping:** Die große, flache Platte löst sich leicht vom Druckbett, dann werden Schrift und Oberfläche unsauber. Dagegen helfen die Haftscheiben an den Ecken und der Rand. Das Druckblech vorher entfetten und das Gehäuse des Druckers bei PLA offen lassen.
 - **Nach dem Druck:** Haftscheiben und Rand abschneiden. Die Unterkante muss glatt sein, damit das Schild in den Schlitz passt.
 
+- **Aufstellen:** Die lange, flache Rampe des Standfußes gehört nach hinten, dann lehnt das Schild leicht zurück. Andersherum neigt es sich nach vorn, wie auf dem Foto.
+
 Standfuß und Schild sind gedruckt und passen zusammen. Die Wandmontage habe ich noch nicht ausprobiert.
 
 ## Eigenes Rufzeichen
 
-Die STL-Dateien enthalten mein Rufzeichen. Texte und Morsezeichen stehen in `quelle/lettering.part.txt`. Der Standfuß passt zu jeder 5 mm dicken Platte.
+Du brauchst nur das kostenlose Programm [OpenSCAD](https://openscad.org/downloads.html) (getestet mit Version 2021.01) und die Datei `rufzeichen_schild.scad`. Programmieren musst du nicht.
+
+![Beispiel mit einem anderen Rufzeichen](vorschau_beispiel.png)
+
+### 1. Vorlage öffnen
+
+1. Oben auf dieser Seite **Code → Download ZIP** wählen und die ZIP-Datei entpacken.
+2. `rufzeichen_schild.scad` mit OpenSCAD öffnen.
+3. Rechts erscheint der **Customizer** mit den Eingabefeldern. Fehlt er, im Menü **Window** (Fenster) den Haken bei **Hide Customizer** entfernen.
+
+### 2. Texte ändern
+
+| Feld | Bedeutung | Beispiel |
+|---|---|---|
+| `rufzeichen` | Dein Rufzeichen: Buchstaben, Ziffern und `/` | `DL9MSR` |
+| `text_links` | Text oben links, zum Beispiel der Locator | `JO43IE` |
+| `text_rechts` | Text oben rechts, zum Beispiel der DOK | `DOK I14` |
+| `morse` | Morsezeichen unter dem Rufzeichen an oder aus | an |
+
+Die Morsezeichen entstehen automatisch aus dem Rufzeichen. Lange Rufzeichen werden schmaler, damit sie auf das Schild passen. Ein leeres Textfeld lässt den Text weg.
+
+Mit **F5** siehst du die Vorschau. Du kannst die Werte auch direkt oben im Text der Datei ändern, dann bleiben die Anführungszeichen stehen: `rufzeichen = "DL1ABC";`
+
+### 3. STL-Dateien erzeugen
+
+Schild und Standfuß werden nacheinander erzeugt:
+
+1. Bei `teil` den Wert **schild** wählen.
+2. **F6** drücken (Rendern) und warten, bis unten „Rendering finished“ steht. Das Schild braucht etwa ein bis zwei Minuten.
+3. **F7** drücken und die Datei als STL speichern, zum Beispiel `schild.stl`.
+4. Bei `teil` den Wert **fuss** wählen und mit F6 und F7 genauso als `fuss.stl` speichern.
+
+| `teil` | Ergebnis |
+|---|---|
+| `ansicht` | Zusammenbau zum Anschauen, nicht zum Drucken |
+| `schild` | Schild mit Schrift in einem Stück |
+| `fuss` | Standfuß |
+| `platte`, `schrift` | Platte und Schrift getrennt, für Drucker mit mehreren Filamenten |
+
+Ohne Oberfläche geht es auch über die Kommandozeile, hier unter Windows in PowerShell:
+
+```powershell
+$scad = "C:\Program Files\OpenSCAD\openscad.com"
+Set-Content werte.json '{"fileFormatVersion":"1","parameterSets":{
+  "schild":{"teil":"schild","rufzeichen":"DL1ABC","text_links":"JO31AA","text_rechts":"DOK X99"},
+  "fuss":{"teil":"fuss"}}}'
+& $scad -p werte.json -P schild -o schild.stl rufzeichen_schild.scad
+& $scad -p werte.json -P fuss -o fuss.stl rufzeichen_schild.scad
+```
+
+### 4. Drucken
+
+Es gelten die Einstellungen unter [Drucken](#drucken). Der Farbwechsel liegt immer eine Schicht über der Platte, also bei `dicke` + 0,2 mm. Bei 5 mm Plattendicke sind das 5,20 mm.
+
+### Weitere Maße
+
+- `breite`: Mit Haftscheiben und 5 mm Rand kommen insgesamt 38 mm dazu. Bei 200 mm braucht das Druckbett also mindestens 238 mm Breite.
+- `haftscheiben`: Lässt sich abschalten. Das Schild löst sich dann leichter vom Druckbett.
+- `dicke` und `spiel`: Beide bestimmen die Schlitzbreite. Nach einer Änderung auch den Standfuß neu erzeugen. Sitzt das Schild zu stramm, `spiel` erhöhen.
+- `loch_abstand`: Abstand der beiden Schlüssellöcher für die Wandmontage.
+
+Die Vorlage nutzt die Schrift Liberation Sans, die OpenSCAD mitbringt. Die Buchstaben sehen deshalb etwas anders aus als auf meinem Schild. Die Maße sind gleich, mein Standfuß passt also auch. Mit der Vorlage erzeugte Schilder habe ich im Slicer geprüft, aber noch nicht gedruckt.
 
 ## Lizenz
 
