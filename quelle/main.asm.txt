@@ -1,0 +1,11 @@
+partdown 3
+assembly "DL9MSR Shack-Schild" {
+  use foot = part("foot.part")
+  use sign = part("sign.part")
+  use lettering = part("lettering.part")
+  // Das Schild steckt lose im Fuß und lässt sich nach oben herausziehen
+  joint stand = fixed(foot.seat, sign.edge, same_way: true)
+  // Liegt vollflächig auf der Platte und wird in einem Stück mitgedruckt
+  joint printed_on = fixed(sign.face, lettering.back, same_way: true)
+  check no_collisions()
+}

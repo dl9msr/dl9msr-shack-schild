@@ -1,0 +1,46 @@
+partdown 3
+part "Schildplatte" {
+  material "PLA"
+  color "#1f1f21"
+  made by print(walls: 3, infill: 15, multicolor: true, piece: "sign")
+  or made by print(process: "SLS"), material "PA12"
+
+  param thick = 5 mm in 4.6..8 mm "Plattendicke"
+  param width = 200 mm in 190..240 mm "Breite"
+  param screw_gap = 140 mm in 100..150 mm "Abstand der Wandschrauben"
+  param disc_d = 24 mm in 18..26 mm "Durchmesser der Haftscheiben"
+  param disc_h = 0.4 mm in 0.2..0.6 mm "Dicke der Haftscheiben"
+
+  // Grundplatte: Rechteck mit Kuppel für die Funkwellen
+  sketch plate_plan on xy {
+    bar = rect(width, 76 mm, center: [0, 38 mm], corner: 10 mm)
+    dome = circle(r: 38 mm, center: [0, 68 mm])
+    outline = round(bar + dome, 9 mm)
+  }
+  plate = extrude(plate_plan, thick)
+  // Gebrochene Vorderkante
+  front_edge = chamfer(edges(plate.top, plate.sides), 0.8 mm)
+
+  // Schlüssellöcher hinten: Schraubenkopf rein, Schild nach unten schieben
+  sketch key_plan on xy(4 mm) {
+    entry = repeat(circle(d: 9 mm, center: [0, 42 mm]), at: [[-screw_gap / 2, 0], [screw_gap / 2, 0]])
+    neck = repeat(slot(from: [0, 42 mm], to: [0, 52 mm], width: 4.6 mm), at: [[-screw_gap / 2, 0], [screw_gap / 2, 0]])
+  }
+  keyholes = cut(key_plan, depth: 4 mm)
+  // Hinterschnitt, der den Schraubenkopf hält
+  sketch track_plan on xy(4 mm) {
+    track = repeat(slot(from: [0, 42 mm], to: [0, 52 mm], width: 9 mm), at: [[-screw_gap / 2, 0], [screw_gap / 2, 0]])
+  }
+  head_track = cut(track_plan, depth: 2.4 mm)
+
+  // Haftscheiben gegen Warping: nach dem Druck an der Plattenkante abschneiden
+  // why: they reach only 3 mm below the plate, so the sign still stands in its foot with them on
+  sketch disc_plan on xy {
+    discs = repeat(circle(d: disc_d, center: [0, 0]), at: [[-width / 2 - 2 mm, 9 mm], [width / 2 + 2 mm, 9 mm], [-width / 2 - 2 mm, 67 mm], [width / 2 + 2 mm, 67 mm]])
+  }
+  adhesion_discs = extrude(disc_plan, disc_h)
+
+  frame face = place(plate.top, at: [0, 0], x: [1, 0, 0])
+  frame edge = place(origin: [0, 0, thick / 2], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

@@ -1,0 +1,9 @@
+{"title": "Try it", "show": "world", "format": "4.156", "physics": 8, "result": "simulated",
+ "place": "desk",
+ "props": {
+  "mug": {"model": "mug", "at": ["165 mm", "20 mm", 0]},
+  "pencil": {"model": "pencil", "at": ["20 mm", "-75 mm", 0], "turn": [0, 0, "12 deg"]}},
+ "camera": {"from": ["-18 deg", "10 deg"], "at": [0, 0, "55 mm"], "span": "400 mm"},
+ "scenes": [
+  {"title": "Anstupsen", "duration": "3 s", "expect": ["design stays upright"], "inputs": ["foot.length >= 90 mm"],
+   "steps": [{"t": "0.6 s", "for": "0.25 s", "push": ["design", 0, "sign.ymin", "sign.zmax - 25 mm"], "force": [0, "0.4 N", 0], "hand": false, "button": "Anstupsen"}]}]}

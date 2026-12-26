@@ -1,0 +1,32 @@
+partdown 3
+part "Standfuß" {
+  material "PLA"
+  color "#1f1f21"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  use sign = part("sign.part")
+  param length = 130 mm in 90..180 mm "Länge"
+  param lean = 12 deg in 5..20 deg "Neigung nach hinten"
+  param play = 0.4 mm in 0.2..0.8 mm "Spiel im Schlitz"
+  let half = (sign.thick + play) / 2
+  let floor_z = 4 mm
+
+  // Profil: vorne eine schmale Lippe, hinten eine auslaufende Rampe
+  sketch profile on yz {
+    outline = path([-17 mm, 0], line([56 mm, 0]), line([56 mm, 3 mm]), arc([10 mm, 14 mm], radius: 110 mm, way: cw), line([-10 mm, 14 mm]))
+  }
+  body = extrude(profile, length, both: true)
+  // Runde Ecken im Grundriss
+  sketch plan on xy(20 mm) { outline = rect(length, 73 mm, center: [0, 19.5 mm], corner: 8 mm) }
+  corners = cut(plan, outside: true)
+
+  // Schräger Schlitz, in dem das Schild steht
+  sketch slot_plan on yz {
+    groove = polygon([[-half * cos(lean), floor_z + half * sin(lean)], [half * cos(lean), floor_z - half * sin(lean)], [half * cos(lean) + 40 mm * sin(lean), floor_z - half * sin(lean) + 40 mm * cos(lean)], [-half * cos(lean) + 40 mm * sin(lean), floor_z + half * sin(lean) + 40 mm * cos(lean)]])
+  }
+  groove = cut(slot_plan)
+
+  frame seat = place(origin: [0, 0, floor_z], z: [0, sin(lean), cos(lean)], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}
