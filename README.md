@@ -26,7 +26,7 @@ Mehr zu meinem 3D-Druck: <https://www.dl9msr.de/3d-druck/>
 
 - Schild: 200 × 106 mm, Platte 5 mm, Schrift 1,2 mm erhaben. Mit den vier Haftscheiben ist es 228 mm breit.
 - Standfuß: 130 × 73 × 14 mm, das Schild steht 12° nach hinten geneigt. Der Schlitz hat 0,4 mm Spiel.
-- Schlüssellöcher: 140 mm Abstand, für Schrauben mit höchstens 4 mm Schaft und einem Kopf bis 8 mm Durchmesser und 2,4 mm Höhe.
+- Schlüssellöcher: 140 mm Abstand, für Nägel oder Schrauben mit höchstens 4 mm Schaft und einem Kopf bis 8 mm Durchmesser und 2,4 mm Höhe.
 
 ## Drucken
 
@@ -46,8 +46,9 @@ Gedruckt auf einem Prusa MK4 mit 0,4-mm-Düse in PLA.
 - **Nach dem Druck:** Haftscheiben und Rand abschneiden. Die Unterkante muss glatt sein, damit das Schild in den Schlitz passt.
 
 - **Aufstellen:** Die lange, flache Rampe des Standfußes gehört nach hinten, dann lehnt das Schild leicht zurück. Es passt auch andersherum in den Schlitz, neigt sich dann aber nach vorn.
+- **Aufhängen:** Am besten mit zwei Nägeln im Abstand von 140 mm. Die Köpfe sollen etwa 4 mm aus der Wand stehen, dann liegt das Schild flach an. Bilderhaken sind weniger geeignet, damit steht es etwas von der Wand ab.
 
-Standfuß und Schild sind gedruckt und passen zusammen. Auch an der Wand hing es schon.
+Standfuß und Schild sind gedruckt und passen zusammen. Das Aufhängen ist auch ausprobiert.
 
 ## Eigenes Rufzeichen
 
